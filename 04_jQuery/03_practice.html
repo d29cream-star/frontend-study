@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <title>희귀식물</title>
+</head>
+<body>
+    <h2>희귀식물</h2>
+<input type="text" id="krname">
+<button onclick="plant()">조회하기</button>
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>국명</th>
+                <th>국내분포지</th>
+                <th>특징</th>
+                <th>사진</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>   
+ </div>
+ <hr>
+<script>
+    
+    function plant(){
+
+        $.ajax({
+            url:`http://apis.data.go.kr/B554620/rrtyPrntInfoService/getRrtyPrntInfoList?serviceKey=7a12219702092b5e5e683f235fa3e94a9f91313c1b4d55f479bf629b7a4b8799&type=json`,
+            dataType: "json",
+            success : (result) => {
+               //console.log(result);
+            const plants = result.response.body.items.item;
+               //console.log(plants);
+            const el = plants.map( e =>
+                        `<tr>
+                        <td>국명: ${e.krnm}<td/>,
+                        <td>국내분포지: ${e.intrDstbRgnCn}<td/>,
+                        <td>특징: ${e.excptnMttrCn}<td/>,
+                        <td>사진: <img src="${e.imgUrl}<td/>"
+                        </tr>`).join('');
+      
+                document.querySelector("tbody").innerHTML = el; 
+            },
+        });
+    }
+
+</script>
+    
+</body>
+</html>
